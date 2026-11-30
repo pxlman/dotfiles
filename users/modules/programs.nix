@@ -79,7 +79,7 @@
                     stylua
                     luajitPackages.luacheck
                     nixd
-                    nixfmt-classic
+                    nixfmt
                     clang-tools
                     vscode-extensions.ms-vscode.cpptools
                     vscode-extensions.vadimcn.vscode-lldb

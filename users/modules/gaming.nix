@@ -21,8 +21,8 @@
                 zeroad # 0ad
                 unstable.legendary-gl # CLI tool for epic games 
                 unstable.heroic # Epic games launcher
-                superTux
-                superTuxKart
+                supertux
+                supertuxkart
                 ddnet
                 lutris # games launcher
                 gamepad-tool # Testing gamepad

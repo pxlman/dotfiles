@@ -5,10 +5,11 @@
       ../../modules/default.nix
     ];
     gaming.enable = true;
-home.stateVersion = "25.11";
+home.stateVersion = "26.05";
 home.username = config.cfg.username;
 home.homeDirectory = config.cfg.homeDirectory;
 home.packages = lib.concatLists (builtins.attrValues config.cfg.userPackages);
+home.enableNixpkgsReleaseCheck = true;
 
 home.file = {
     ".config" = {

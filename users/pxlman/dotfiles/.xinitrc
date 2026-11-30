@@ -17,7 +17,7 @@ redshift -t 5000:4000 P -l 30:31 -m randr&
 # Picom for fading and transparency
 picom --config ~/.config/picom/picom.conf&
 # Nitrogen for wallpapers
-nitrogen --restore&
+#nitrogen --restore&
 # The bindings program
 exec sxhkd &
 # The window manager

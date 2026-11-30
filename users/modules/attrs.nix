@@ -33,7 +33,7 @@ in {
     terminal = {
       package = mkOption {
         type = types.package;
-        default = pkgs.alacritty;
+        default = unstable.alacritty;
         description = "Default terminal package";
       };
       name = mkOption {
@@ -105,15 +105,15 @@ in {
           libdecor wayland wayscriber wayland-protocols mesa-demos
           distrobox gromit-mpx arduino-ide mission-center
           libnotify evtest htop dpkg
-          xorg.xf86videovboxvideo xkill wmctrl
-          SDL2 localstack
+          xf86-video-vbox xkill wmctrl
+          SDL2 
           nixos-generators
         ];
         wm = with pkgs; [
           swayosd libinput rofi wofi
           hypridle wl-clipboard hyprpolkitagent
-          swww waybar hyprpicker wlogout waytrogen wallust
-          conky nitrogen grim slurp
+          awww waybar hyprpicker wlogout waytrogen wallust
+          conky grim slurp
           nwg-displays nwg-look lxappearance font-manager
           rofi-power-menu rofi-emoji
           avizo bongocat nsalah graphite-gtk-theme
@@ -133,14 +133,14 @@ in {
           vlc loupe eog simplescreenrecorder peaclock
         ];
         applications = with pkgs; [
-          nemo-with-extensions xfce.thunar
-          telegram-desktop hexchat firefox
+          nemo-with-extensions thunar
+          telegram-desktop firefox
           zathura kdePackages.okular pdfmixtool qbittorrent
-          unstable.discord openboard zeal
+          unstable.discord unstable.openboard zeal
           emacs emacsPackages.doom
           anki-bin unstable.obsidian cherrytree gparted
           libreoffice xournalpp weylus
-          logseq p3x-onenote stirling-pdf kiwix
+          kiwix
           gnome-clocks quran plantuml
           wayscriber
           pkgs.zoom-us
@@ -148,12 +148,12 @@ in {
           ruffle
         ];
         cli = with pkgs; [
-          helix nettools eza ascii kalker my-khal
+          helix nettools eza ascii kalker my-khal # musicless-cli
         ];
         dev = with pkgs; [
           cargo rustc jq
           hexecute wizer
-          opencode
+          unstable.opencode
           xfox
           openapi-tui
           openapi-generator-cli

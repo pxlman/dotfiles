@@ -90,17 +90,17 @@ in
 ### Qt Development
                 qtcreator # To make qt gui programs
 # libsForQt5.full deprecated
-                libsForQt5.qtutilities
-                libsForQt5.qtmultimedia
-                libsForQt5.qtx11extras
+               libsForQt5.qtutilities
+               libsForQt5.qtmultimedia
+               libsForQt5.qtx11extras
 # libsForQt5.qtwebsockets
 # libsForQt5.qtwebchannel
                 libsForQt5.qtstyleplugins
                 libsForQt5.qt5ct
-                libsForQt5.qt5.qtxmlpatterns
+                qt5.qtxmlpatterns
 # libsForQt5.qt5.qtwebview
-                libsForQt5.qt5.qtwayland
-                libsForQt5.qt5.qttools
+                qt5.qtwayland
+                qt5.qttools
 
 ### PHP Development
                 php84Packages.composer

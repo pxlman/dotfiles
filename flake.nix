@@ -2,11 +2,11 @@
     description = "Nix flake for pxlman";
     inputs = {
         nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.11";
-        nixpkgs-old.url = "github:NixOs/nixpkgs/nixos-25.11";
+        home-nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
         nixpkgs-unstable.url = "github:NixOs/nixpkgs/nixos-unstable";
         home-manager = {
             url = "github:nix-community/home-manager/release-26.05";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs.nixpkgs.follows = "home-nixpkgs";
         };
         stylix.url = "github:danth/stylix";
         oldnixpkgs.url = "https://github.com/NixOS/nixpkgs/archive/5be55538137a57aa946e56a04c2795668dbdbe21.tar.gz";
@@ -17,11 +17,20 @@
         hexecute.url = "github:ThatOtherAndrew/Hexecute";
         wizer.url = "github:pxlman/wizer";
         khal.url = "github:pxlman/khal";
+        musicless-cli.url = "github:pxlman/musicless-cli";
     };
-    outputs = inputs@{self, nixpkgs,nixpkgs-unstable,home-manager, mypkgs, nixpkgs-old, ...}:
+    outputs = inputs@{self, nixpkgs,nixpkgs-unstable,home-manager, mypkgs, home-nixpkgs, ...}:
         let 
         system = "x86_64-linux";
     pkgs = import nixpkgs {
+        inherit system;
+        config = {
+            android_sdk.accept_license = true;
+            allowUnfree = nixpkgs.lib.mkDefault true;
+        };
+        overlays = pkgsoverlays;
+    };
+    homepkgs = import home-nixpkgs {
         inherit system;
         config = {
             android_sdk.accept_license = true;
@@ -33,19 +42,13 @@
         (final: prev: 
             (mypkgs.packages.${system})
         )
-#           (final: prev: {
-# # the old nixpkgs exported it as `fuse`, maybe also `fuse2`
-#            fuse2 = nixpkgs-old.legacyPackages.${final.stdenv.hostPlatform.system}.fuse2
-#            or nixpkgs-old.legacyPackages.${final.stdenv.hostPlatform.system}.fuse;
-#            fuse  = final.fuse2;  # in case anything still says pkgs.fuse
-#            })
-
         (final: prev: 
             {
                 pwndbg = (inputs.pwndbg.packages.${system}.default);
                 hexecute = (inputs.hexecute.packages.${system}.default);
                 wizer = (inputs.wizer.packages.${system}.default);
                 my-khal = (inputs.khal.packages.${system}.default);
+                musicless-cli = (inputs.musicless-cli.packages.${system}.default);
             }
         )
     ];
@@ -67,7 +70,7 @@
 # Integrate Home Manager
         homeConfigurations = {
             pxlman = home-manager.lib.homeManagerConfiguration {
-                inherit pkgs;
+                pkgs = homepkgs;
                 modules = [ 
                     {nixpkgs.config.allowUnfree = true;}
                     ./users/pxlman/home/home.nix 

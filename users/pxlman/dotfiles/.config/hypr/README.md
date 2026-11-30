@@ -1,51 +1,69 @@
 # Hyprland Configuration
 
-A modular and professional Hyprland configuration with clean organization and reduced code repetition.
+A modular Hyprland configuration using the Lua config format introduced in
+Hyprland 0.56. Each module is loaded with `require()` relative to
+`~/.config/hypr/`, so `require("config.variables")` loads
+`config/variables.lua`.
 
 ## Structure
 
+### Entry Point
+
+- `hyprland.lua` - Main entry point; loads every core module, keybind module,
+  and system-specific module.
+
 ### Core Configuration (`config/`)
 
-- `variables.conf` - Global variables and constants
-- `environment.conf` - Environment variables
-- `colors.conf` - Color definitions and border styling (wallust compatible)
-- `autostart.conf` - Startup applications
-- `appearance.conf` - Visual styling and effects
-- `animations.conf` - Animation settings
-- `layouts.conf` - Window layout configurations
-- `input.conf` - Keyboard, mouse, and touchpad settings
-- `plugins.conf` - Third-party plugin configurations
+- `variables.lua` - Global variables and constants
+- `environment.lua` - Environment variables
+- `borders.lua` - Border styling (wallust compatible)
+- `autostart.lua` - Startup applications
+- `appearance.lua` - Visual styling and effects
+- `animations.lua` - Animation settings
+- `layouts.lua` - Window layout configurations
+- `input.lua` - Keyboard, mouse, touchpad, and gesture settings
+- `plugins.lua` - Third-party plugin configurations (currently commented out)
+- `variables.conf` - Variables used by `hypridle` and `hyprlock`, which still
+  use the hyprlang format
+- `hyprswitch.css` - Generated stylesheet for the window switcher
 
 ### Keybindings (`keybinds/`)
 
-- `applications.conf` - Application launchers and utilities
-- `windows.conf` - Window management
-- `workspaces.conf` - Workspace navigation and management
-- `media.conf` - Media controls, screenshots, and system bindings
+- `applications.lua` - Application launchers and utilities
+- `windows.lua` - Window management
+- `workspaces.lua` - Workspace navigation and management
+- `media.lua` - Media controls, screenshots, and system bindings
 
 ### Window Rules (`rules/`)
 
-- `general.conf` - Basic window behavior and system fixes
-- `floating.conf` - Applications that should float by default
-- `dialogs.conf` - Modal dialogs and file choosers
-- `media.conf` - Picture-in-Picture and media applications
-- `opacity.conf` - Transparency settings for applications
-- `layers.conf` - Layer-specific visual effects and behavior
+- `general.lua` - Basic window behavior and system fixes
+- `floating.lua` - Applications that should float by default
+- `dialogs.lua` - Modal dialogs and file choosers
+- `media.lua` - Picture-in-Picture and media applications
+- `opacity.lua` - Transparency settings for applications
+- `layers.lua` - Layer-specific visual effects and behavior
 
 ### System-Specific
 
-- `monitors.conf` - Display configuration
-- `workspaces.conf` - Workspace rules
-- `hyprrules.conf` - Main window rules (imports all rule modules)
-- `hypridle.conf` - Idle management
-- `hyprlock.conf` - Screen lock configuration
+- `monitors.lua` - Display configuration
+- `hyprrules.lua` - Main window rules module (loads all rule modules)
+- `hypridle.conf` - Idle management (hyprlang)
+- `hyprlock.conf` - Screen lock configuration (hyprlang)
 
 ## Customization
 
-Edit `config/variables.conf` to customize:
+Edit `config/variables.lua` to customize:
 
 - Applications and paths
 - Theme colors and fonts
 - Layout settings
 - Animation timing
-- Timeout values
+- Opacity values
+
+After editing, validate the configuration with:
+
+```sh
+hyprland --verify-config -c ~/.config/hypr/hyprland.lua
+```
+
+Reload a running session with `hyprctl reload`.

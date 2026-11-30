@@ -1,22 +1,24 @@
 {
     description = "Nix flake for pxlman";
     inputs = {
-        nixpkgs.url = "github:NixOs/nixpkgs/nixos-25.11";
+        nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.11";
+        nixpkgs-old.url = "github:NixOs/nixpkgs/nixos-25.11";
         nixpkgs-unstable.url = "github:NixOs/nixpkgs/nixos-unstable";
         home-manager = {
-            url = "github:nix-community/home-manager/release-25.11";
+            url = "github:nix-community/home-manager/release-26.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         stylix.url = "github:danth/stylix";
         oldnixpkgs.url = "https://github.com/NixOS/nixpkgs/archive/5be55538137a57aa946e56a04c2795668dbdbe21.tar.gz";
         mypkgs.url = "path:./users/pxlman/home/my-pkgs";
-        burpsuitepro.url ="github:xiv3r/Burpsuite-Professional/9689f4ab41bddc9f7bce0f95ecf68e2c2a1e065d";
+        # burpsuitepro.url ="github:xiv3r/Burpsuite-Professional/9689f4ab41bddc9f7bce0f95ecf68e2c2a1e065d";
         pwndbg.url = "github:pwndbg/pwndbg/2b928632dd437c668dea11a93190dd55a9ddd822";
         nixvim.url = "github:nix-community/nixvim";
         hexecute.url = "github:ThatOtherAndrew/Hexecute";
         wizer.url = "github:pxlman/wizer";
+        khal.url = "github:pxlman/khal";
     };
-    outputs = inputs@{self, nixpkgs,nixpkgs-unstable,home-manager, mypkgs, ...}:
+    outputs = inputs@{self, nixpkgs,nixpkgs-unstable,home-manager, mypkgs, nixpkgs-old, ...}:
         let 
         system = "x86_64-linux";
     pkgs = import nixpkgs {
@@ -31,12 +33,19 @@
         (final: prev: 
             (mypkgs.packages.${system})
         )
+#           (final: prev: {
+# # the old nixpkgs exported it as `fuse`, maybe also `fuse2`
+#            fuse2 = nixpkgs-old.legacyPackages.${final.stdenv.hostPlatform.system}.fuse2
+#            or nixpkgs-old.legacyPackages.${final.stdenv.hostPlatform.system}.fuse;
+#            fuse  = final.fuse2;  # in case anything still says pkgs.fuse
+#            })
+
         (final: prev: 
             {
-                burpsuitepro = (inputs.burpsuitepro.packages.${system}.default);
                 pwndbg = (inputs.pwndbg.packages.${system}.default);
                 hexecute = (inputs.hexecute.packages.${system}.default);
                 wizer = (inputs.wizer.packages.${system}.default);
+                my-khal = (inputs.khal.packages.${system}.default);
             }
         )
     ];

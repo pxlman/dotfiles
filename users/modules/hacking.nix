@@ -22,7 +22,7 @@
                 ghidra # reverse engineering tool
                 frida-tools # dynamic analysis tool
                 binaryninja-free # reverse engineering platform
-                burpsuitepro # web vulnerability scanner
+                # burpsuitepro # web vulnerability scanner
                 pwndbg # gdb plugin for exploit development
                 rr # lightweight tool for recording and replaying program executions
                 tmux # terminal multiplexer

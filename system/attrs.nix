@@ -11,6 +11,11 @@ in {
       default = username;
       description = "Primary user account name";
     };
+    email = mkOption {
+      type = types.str;
+      default = "user@example.com";
+      description = "Primary user email address";
+    };
     home = mkOption {
       type = types.str;
       default = "/home/${username}";
@@ -23,7 +28,7 @@ in {
     };
     userExtraGroups = mkOption {
       type = types.listOf types.str;
-      default = [ "wheel" "uinput" "networkmanager" "video" "audio" "input" "vboxusers" ];
+      default = [ "wheel" "uinput" "networkmanager" "video" "audio" "input" "vboxusers" "udev" ];
       description = "Extra groups for the primary user";
     };
 
@@ -62,6 +67,10 @@ in {
         default = [
           22000 8384 7777 7778 9999 8888 8080 8081 8000
           80 443 12345 21 53317 69 2049 111 20048 55435
+          55555 # tlauncher
+          1599 1598 # for libreoffice impress remote
+          7250 7236  # screen cast
+          5432 5433 # postgres and postgres testing
         ];
         description = "Allowed TCP ports";
       };
@@ -69,6 +78,7 @@ in {
         type = types.listOf types.port;
         default = [
           22000 21027 69 2049 111 20048 55435
+          5353 7236  # screen cast
         ];
         description = "Allowed UDP ports";
       };
@@ -90,28 +100,28 @@ in {
         drivers = with pkgs; [
           mesa
           vulkan-headers vulkan-tools vulkan-loader vulkan-utility-libraries
-          xorg.xf86videoamdgpu xorg.xf86inputjoystick xorg.xf86videosisusb
+          xf86-video-amdgpu xf86-input-joystick xf86-video-sisusb
           linuxKernel.packages.linux_6_6.v4l2loopback
           glib glibc libinput
         ];
         dev = with pkgs; [
           man-pages man-pages-posix
           bat-extras.batman bat-extras.batpipe
-          nlohmann_json fuse fusePackages.fuse_2 ffmpeg
-          gtk2 gtk3 gtk4 yaml-cpp
+          nlohmann_json ffmpeg
+          gtk3 gtk4 yaml-cpp
         ];
         gaming = with pkgs; [
-          (wineWowPackages.stable.override {
+          (wineWow64Packages.stable.override {
             vulkanSupport = true;
             waylandSupport = true;
           })
           winetricks vkd3d
         ];
         x11 = with pkgs; [
-          xorg.libX11 xorg.xorgproto xorg.libxcb xorg.libXinerama
-          xorg.xinit xorg.xinput xorg.xev xorg.xcursorthemes xorg.xhost
+          libX11 xorgproto libxcb libXinerama
+          xinit xinput xev xcursor-themes xhost
           usbutils woeusb
-          libsForQt5.qt5.qtbase libsForQt5.qt5.qtx11extras
+          qt5.qtbase qt5.qtx11extras
           kdePackages.xdg-desktop-portal-kde
           xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-hyprland
           usbrelay ntfs3g libelf elfutils
@@ -132,8 +142,14 @@ in {
         hyprpaper waybar rofi grub2 git inetutils mpc
         gcc gcc_debug go syncthing
         p7zip unzip unrar exiv2 bc
+        gnome-network-displays
       ];
       description = "System-wide packages";
+    };
+  };
+  config = {
+    cfg = {
+      email = "agxgv7573@gmail.com";
     };
   };
 }

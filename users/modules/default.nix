@@ -1,6 +1,7 @@
 {lib, config, pkgs, ... }:
 {
     imports = [
+        ./attrs.nix
         ./wm.nix
         ./services.nix
         ./programs.nix

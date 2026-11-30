@@ -51,6 +51,21 @@ map('n','<Leader>e',':NvimTreeToggle<CR>', "File [E]xplorer")
 -- Switch between windows
 map('n','<Leader>w','<C-w>', "[W]indow S[W]itch")
 
+-- LSP keymaps
+local lsp_keymap = function(mode, key, cmd, desc)
+  vim.keymap.set(mode, key, cmd, { desc = desc, silent = true })
+end
+
+lsp_keymap("n", "gd", vim.lsp.buf.definition, "[G]oto [D]efinition")
+lsp_keymap("n", "gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+lsp_keymap("n", "gr", vim.lsp.buf.references, "[G]oto [R]eferences")
+lsp_keymap("n", "gi", vim.lsp.buf.implementation, "[G]oto [I]mplementation")
+lsp_keymap("n", "K", vim.lsp.buf.hover, "[H]over documentation")
+lsp_keymap("n", "<C-k>", vim.lsp.buf.signature_help, "Signature documentation")
+lsp_keymap("n", "<Leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
+lsp_keymap("n", "<Leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction")
+lsp_keymap("n", "<Leader>f", function() vim.lsp.buf.format({ async = true }) end, "[F]ormat buffer")
+
 -- Obsidian
 -- Obsidian
 vim.keymap.set("n", "<leader>oc", "<cmd>lua require('obsidian').util.toggle_checkbox()<CR>", { desc = "Obsidian Check Checkbox" })

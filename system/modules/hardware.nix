@@ -11,8 +11,6 @@
             mesa
         ];
     };
-    hardware.opengl.enable = true;
-    hardware.opengl.extraPackages = [ pkgs.mesa.drivers ];
 ### AMD suff
     hardware.amdgpu = {
         initrd.enable = true;

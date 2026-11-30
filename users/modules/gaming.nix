@@ -31,6 +31,7 @@
                 vulkan-loader
                 vulkan-tools
                 # driversi686Linux.mesa
+                gamescope
         ];
         programs.mangohud = {
             enable = true;

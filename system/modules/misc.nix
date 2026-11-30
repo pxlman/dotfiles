@@ -1,13 +1,9 @@
 {config, lib, pkgs, ...}:
 {
 
-# Set your time zone.
-    time.timeZone = "Africa/Cairo";
-# Select internationalisation properties.
-    i18n.defaultLocale = "en_US.UTF-8";
-    i18n.extraLocaleSettings = {
-        LC_PAPER = "ar_EG.utf8";
-    };
+    time.timeZone = config.cfg.timeZone;
+    i18n.defaultLocale = config.cfg.locale;
+    i18n.extraLocaleSettings = config.cfg.extraLocale;
 # Fonts
     fonts.packages = with pkgs;[
 #jetbrains-mono

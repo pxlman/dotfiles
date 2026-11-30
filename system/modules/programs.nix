@@ -45,13 +45,13 @@
                         glib
 			stdenv.cc.cc.lib
 # from https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/games/steam/fhsenv.nix#L72-L79
-			xorg.libXcomposite
-			xorg.libXtst
-			xorg.libXrandr
-			xorg.libXext
-			xorg.libX11
-			xorg.libXfixes
-                        xorg.libxcb
+			libXcomposite
+			libXtst
+			libXrandr
+			libXext
+			libX11
+			libXfixes
+                        libxcb
 			gcc
 			libGL
 			libva
@@ -59,8 +59,8 @@
 			fontconfig
 			freetype
 			fuse3
-			xorg.libXt
-			xorg.libXmu
+			libXt
+			libXmu
 			libogg
 			libvorbis
 			SDL
@@ -69,12 +69,12 @@
                         wayland
                         libxkbcommon
                         wayland-protocols
-			glew110
+			glew_1_10
 			libdrm
 			libidn
 			tbb
 			zlib
-			libsForQt5.qt5.qtnetworkauth
+			qt5.qtnetworkauth
 			gvfs
 			];
 	documentation = {
@@ -84,6 +84,7 @@
 		man.mandoc.enable = true;
 		dev.enable = true;
 	};
+        programs.virt-manager.enable = true;
 	virtualisation={
 		docker = {
 			enable = true;

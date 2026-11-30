@@ -1,4 +1,7 @@
 { lib, config, pkgs, ... }:
+let
+  inherit (config.cfg) homeDirectory;
+in
 {
     options = {
         wm.cursor-theme= { 
@@ -90,14 +93,14 @@
                 gtk-xft-rgba = "rgb";
             };
             gtk3.bookmarks = [
-                "file:///home/pxlman/Documents Documents"
-                    "file:///home/pxlman/Downloads Downloads"
-                    "file:///home/pxlman/Music Music"
-                    "file:///home/pxlman/Videos Videos"
-                    "file:///home/pxlman/Pictures Pictures"
-                    "file:///mnt/files Files"
-                    "file:///mnt/files/Resources/الاكاديمية الاكاديمية"
-                    "file:///mnt/files/Resources/University University"
+                "file://${homeDirectory}/Documents Documents"
+                "file://${homeDirectory}/Downloads Downloads"
+                "file://${homeDirectory}/Music Music"
+                "file://${homeDirectory}/Videos Videos"
+                "file://${homeDirectory}/Pictures Pictures"
+                "file:///mnt/files Files"
+                "file:///mnt/files/Resources/الاكاديمية الاكاديمية"
+                "file:///mnt/files/Resources/University University"
             ];
         };
         qt = {

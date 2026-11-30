@@ -54,6 +54,7 @@ in
             jsonfmt
                 nixpkgs-fmt
                 ripgrep # for searching in files in neovim
+                git-filter-repo
 
 ### Android development
                 android-studio #.overrideAttrs (old: { unpackPhase = "true"; })  # disable the default unpacking
@@ -69,7 +70,10 @@ in
 
 ### Web Development and JS Ecosystem
                 yarn
-                nodejs_24
+                openssl.dev
+                unstable.nodejs_26
+                unstable.prisma # DB orms for nodejs
+                unstable.prisma-engines_7 # db orms
                 postman
 
 ### Editors and IDEs
@@ -163,7 +167,8 @@ in
         iverilog # Verilog simulator (arch)
 
 ### Python Interpreter and Modules
-            (python312.withPackages (python-pkgs: with python-pkgs; [
+            (python3.withPackages (python-pkgs: with python-pkgs; [
+                                     uv
                                      ipython
                                      pwntools
                                      requests
@@ -171,6 +176,11 @@ in
                                      unicurses
                                      evdev
                                      python-uinput
+                                     ipykernel
+                                     pandas
+                                     numpy
+                                     sklearn-compat
+                                     matplotlib
                                      pip
                                      tkinter
                                      pillow
@@ -198,6 +208,10 @@ in
             LD_LIBRARY_PATH = "$LD_LIBRARY_PATH:$HOME/.nix-profile/lib:/run/current-system/sw/lib:/run/opengl-driver/lib:/run/opengl-driver-32/lib:${pkgs.libdecor}/lib";
 
             NIX_LD_LIBRARY_PATH = "$NIX_LD_LIBRARY_PATH:$HOME/.nix-profile/lib:/run/current-system/sw/lib";
+            PRISMA_SCHEMA_ENGINE_BINARY="${unstable.prisma-engines_7}/bin/schema-engine";
+            PRISMA_QUERY_ENGINE_BINARY="${unstable.prisma-engines_7}/bin/query-engine";
+            PRISMA_QUERY_ENGINE_LIBRARY="${unstable.prisma-engines_7}/lib/libquery_engine.node";
+            PRISMA_FMT_BINARY="${unstable.prisma-engines_7}/bin/prisma-fmt";
         };
         programs.tmux.enable = true;
     };

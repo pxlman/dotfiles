@@ -5,7 +5,7 @@
       ../../modules/default.nix
     ];
     gaming.enable = true;
-home.stateVersion = "26.05";
+home.stateVersion = "26.11";
 home.username = config.cfg.username;
 home.homeDirectory = config.cfg.homeDirectory;
 home.packages = lib.concatLists (builtins.attrValues config.cfg.userPackages);

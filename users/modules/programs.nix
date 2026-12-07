@@ -35,9 +35,9 @@
             in {
                 "image/png" =           useEntry config.cfg.mimeApps.imageViewer;
                 "image/jpeg" =          useEntry config.cfg.mimeApps.imageViewer;
-                "video/mp4" =           useEntry config.cfg.mimeApps.videoPlayer;
-                "video/mkv" =           useEntry config.cfg.mimeApps.videoPlayer;
-                "audio/mp3" =           useEntry config.cfg.mimeApps.videoPlayer;
+                "video/mp4" =           "vlc.desktop";
+                "video/mkv" =           "vlc.desktop";
+                "audio/mp3" =           "vlc.desktop";
                 "application/pdf" =     useEntry config.cfg.mimeApps.docViewer;
                 "application/pptx" =    useEntry config.cfg.mimeApps.docViewer;
                 "application/ppt" =     useEntry config.cfg.mimeApps.docViewer;

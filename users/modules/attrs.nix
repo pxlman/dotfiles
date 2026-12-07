@@ -72,8 +72,9 @@ in {
     sessionVariables = mkOption {
       type = types.attrsOf types.str;
       default = {
-        LIBVA_DRIVER_NAME = "x86_64 VDPAU_DRIVER=va_gl";
-        VK_DRIVER_FILES = "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json:/run/opengl-driver-32/share/vulkan/icd.d/radeon_icd.i686.json";
+        #LIBVA_DRIVER_NAME = "radeonsi";
+        #VDPAU_DRIVER = "va_gl";
+        #VK_DRIVER_FILES = "/run/opengl-driver/share/vulkan/icd.d/radeon_icd.x86_64.json:/run/opengl-driver-32/share/vulkan/icd.d/radeon_icd.i686.json";
         GTK_THEME = "Materia-dark";
         NIXPKGS_ALLOW_UNFREE = "1";
         EDITOR = "nvim";
@@ -102,7 +103,7 @@ in {
         system = with pkgs; [
           dconf pkg-config nix-index capstone
           qemu_full linux-wifi-hotspot pstree squashfsTools
-          libdecor wayland wayscriber wayland-protocols mesa-demos
+          libdecor wayland wayscriber wayland-protocols #mesa-demos
           distrobox gromit-mpx arduino-ide mission-center
           libnotify evtest htop dpkg
           xf86-video-vbox xkill wmctrl
@@ -138,7 +139,7 @@ in {
           zathura kdePackages.okular pdfmixtool qbittorrent
           unstable.discord unstable.openboard zeal
           emacs emacsPackages.doom
-          anki-bin unstable.obsidian cherrytree gparted
+          anki-bin obsidian cherrytree gparted
           libreoffice xournalpp weylus
           kiwix
           gnome-clocks quran plantuml
@@ -146,6 +147,7 @@ in {
           pkgs.zoom-us
           antigravity
           ruffle
+          zapfast
         ];
         cli = with pkgs; [
           helix nettools eza ascii kalker my-khal # musicless-cli

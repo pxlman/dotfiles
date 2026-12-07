@@ -18,12 +18,6 @@ hl.window_rule({
 -- TERMINAL APPLICATIONS
 -- ========================================
 hl.window_rule({
-    name = "terminal-pseudo",
-    match = { class = "^(" .. vars.terminalClass .. ")$" },
-    pseudo = true,
-})
-
-hl.window_rule({
     name = "float-terminal-monitors",
     match = { class = "^(" .. vars.terminalClass .. ")$", title = "^(top|btm|htop)$" },
     float = true,

@@ -18,7 +18,7 @@
                 eza # ls fork
                 ascii # show ascii table
                 dolphin-emu
-                zeroad # 0ad
+                #zeroad # 0ad
                 unstable.legendary-gl # CLI tool for epic games 
                 unstable.heroic # Epic games launcher
                 supertux
@@ -27,9 +27,6 @@
                 lutris # games launcher
                 gamepad-tool # Testing gamepad
                 dolphin-emu
-                mesa
-                vulkan-loader
-                vulkan-tools
                 # driversi686Linux.mesa
                 gamescope
         ];

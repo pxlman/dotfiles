@@ -173,7 +173,7 @@ in
                                      pwntools
                                      requests
                                      sympy
-                                     unicurses
+                                     uni-curses
                                      evdev
                                      python-uinput
                                      ipykernel
@@ -188,13 +188,13 @@ in
             ]))
             (pkgs.writeShellScriptBin "mingw64-g++" ''
              C_INCLUDE_PATH="" CPLUS_INCLUDE_PATH="" CPATH="" \
-             NIX_CFLAGS_COMPILE="-isystem ${pkgs.pkgsCross.mingwW64.windows.mcfgthreads.dev}/include" \
-             ${pkgs.pkgsCross.mingwW64.stdenv.cc}/bin/x86_64-w64-mingw32-g++ "$@" \
-             -I${pkgs.pkgsCross.mingwW64.windows.pthreads}/include \
-             -I${pkgs.pkgsCross.mingwW64.windows.mcfgthreads.dev}/include \
-             -I${pkgs.pkgsCross.mingwW64.stdenv.cc}/include \
-             -L${pkgs.pkgsCross.mingwW64.windows.pthreads}/lib \
-             -L${pkgs.pkgsCross.mingwW64.windows.mcfgthreads}/lib \
+             NIX_CFLAGS_COMPILE="-isystem ${pkgs.pkgsCross.mingw-msvcrt-x86_64.windows.mcfgthreads.dev}/include" \
+             ${pkgs.pkgsCross.mingw-msvcrt-x86_64.stdenv.cc}/bin/x86_64-w64-mingw32-g++ "$@" \
+             -I${pkgs.pkgsCross.mingw-msvcrt-x86_64.windows.pthreads}/include \
+             -I${pkgs.pkgsCross.mingw-msvcrt-x86_64.windows.mcfgthreads.dev}/include \
+             -I${pkgs.pkgsCross.mingw-msvcrt-x86_64.stdenv.cc}/include \
+             -L${pkgs.pkgsCross.mingw-msvcrt-x86_64.windows.pthreads}/lib \
+             -L${pkgs.pkgsCross.mingw-msvcrt-x86_64.windows.mcfgthreads}/lib \
              -static -lgdi32
              '')
             ];

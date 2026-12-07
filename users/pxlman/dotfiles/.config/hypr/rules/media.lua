@@ -39,7 +39,7 @@ hl.window_rule({
 
 hl.window_rule({
     name = "workspace-productivity",
-    match = { class = "^(obsidian|Gimp|Anki|ONLYOFFICE Desktop Editors|libreoffice)$" },
+    match = { class = "^(md\\.obsidian\\.Obsidian|Obsidian|obsidian|Gimp|Anki|ONLYOFFICE Desktop Editors|libreoffice)$" },
     workspace = "4",
 })
 

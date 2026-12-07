@@ -17,13 +17,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wizer ~/.config/wizer/config.json")
 
     -- ========================================
-    -- WALLPAPER & THEMING
-    -- ========================================
-    hl.exec_cmd("waytrogen --restore")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("bongocat --config ~/.config/bongocat.conf --watch-config")
-
-    -- ========================================
     -- WORKSPACE MANAGEMENT
     -- ========================================
     hl.exec_cmd("hyprswitch init --show-title --size-factor 5 --workspaces-per-row 4 --custom-css "
@@ -36,4 +29,11 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("wl-paste --watch cliphist store")
     hl.exec_cmd("nm-applet")
     -- hl.exec_cmd("gammastep -O 4000K")
+    --
+    -- ========================================
+    -- WALLPAPER & THEMING
+    -- ========================================
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("bongocat --config ~/.config/bongocat.conf --watch-config")
+    hl.exec_cmd("waytrogen --restore")
 end)

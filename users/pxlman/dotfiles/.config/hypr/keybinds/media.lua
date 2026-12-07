@@ -53,7 +53,9 @@ hl.bind("Print", hl.dsp.exec_cmd(
 -- ========================================
 -- LAPTOP LID SWITCH HANDLING
 -- ========================================
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd(
-    "hyprctl keyword monitor \"eDP-1, disable\" & hyprctl reload"), { locked = true })
-hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(
-    "hyprctl keyword monitor \"eDP-1, enable\" & hyprctl reload"), { locked = true })
+hl.bind("switch:on:Lid Switch", function()
+    hl.monitor({ output = "eDP-1", disabled = true })
+end, { locked = true })
+hl.bind("switch:off:Lid Switch", function()
+    hl.monitor({ output = "eDP-1", disabled = false })
+end, { locked = true })

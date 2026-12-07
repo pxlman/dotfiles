@@ -1,6 +1,10 @@
 {config, lib, pkgs, unstable, ...}:
 
 {
+  # Enable the GNOME keyring service for hyprland
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services.hyprland.enableGnomeKeyring = lib.mkIf ( lib.and config.services.gnome.gnome-keyring.enable (config.programs.hyprland.enable) ) true;
+
     services.nfs.server.enable = true;
     services.nfs.server.exports = ''
     ${config.cfg.home}/Documents/adv-OS/tinysystem/nfsroot 192.168.0.100(rw,no_root_squash,no_subtree_check)

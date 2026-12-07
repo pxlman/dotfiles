@@ -2,11 +2,11 @@
     description = "Nix flake for pxlman";
     inputs = {
         nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.11";
-        home-nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
+        #home-nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
         nixpkgs-unstable.url = "github:NixOs/nixpkgs/nixos-unstable";
         home-manager = {
-            url = "github:nix-community/home-manager/release-26.05";
-            inputs.nixpkgs.follows = "home-nixpkgs";
+            url = "github:nix-community/home-manager/release-26.11";
+            inputs.nixpkgs.follows = "nixpkgs";
         };
         stylix.url = "github:danth/stylix";
         oldnixpkgs.url = "https://github.com/NixOS/nixpkgs/archive/5be55538137a57aa946e56a04c2795668dbdbe21.tar.gz";
@@ -19,7 +19,7 @@
         khal.url = "github:pxlman/khal";
         musicless-cli.url = "github:pxlman/musicless-cli";
     };
-    outputs = inputs@{self, nixpkgs,nixpkgs-unstable,home-manager, mypkgs, home-nixpkgs, ...}:
+    outputs = inputs@{self, nixpkgs,nixpkgs-unstable,home-manager, mypkgs, ...}:
         let 
         system = "x86_64-linux";
     pkgs = import nixpkgs {
@@ -30,14 +30,14 @@
         };
         overlays = pkgsoverlays;
     };
-    homepkgs = import home-nixpkgs {
-        inherit system;
-        config = {
-            android_sdk.accept_license = true;
-            allowUnfree = nixpkgs.lib.mkDefault true;
-        };
-        overlays = pkgsoverlays;
-    };
+    #homepkgs = import home-nixpkgs {
+    #    inherit system;
+    #    config = {
+    #        android_sdk.accept_license = true;
+    #        allowUnfree = nixpkgs.lib.mkDefault true;
+    #    };
+    #    overlays = pkgsoverlays;
+    #};
     pkgsoverlays = [
         (final: prev: 
             (mypkgs.packages.${system})
@@ -70,7 +70,7 @@
 # Integrate Home Manager
         homeConfigurations = {
             pxlman = home-manager.lib.homeManagerConfiguration {
-                pkgs = homepkgs;
+                pkgs = pkgs;
                 modules = [ 
                     {nixpkgs.config.allowUnfree = true;}
                     ./users/pxlman/home/home.nix 

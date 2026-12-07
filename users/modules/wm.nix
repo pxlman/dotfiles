@@ -59,7 +59,13 @@ in
         };
     };
     config = {
+        wm.font = {
+            name = "ABeeZee";
+            package = pkgs.google-fonts;
+            #size = config.wm.font.size;
+        };
         home.pointerCursor = {
+            enable = true;
             x11.enable = true;
 # name = "Bibata-Modern-Ice";
             name = config.wm.cursor-theme.name;
@@ -105,7 +111,7 @@ in
         };
         qt = {
             enable = true;
-            platformTheme.name = "gtk2";
+            platformTheme.name = "gtk3";
         };
     };
 }

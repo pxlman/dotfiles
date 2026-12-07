@@ -32,7 +32,7 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("waytrogen"))
 -- ========================================
 -- WAYBAR MANAGEMENT
 -- ========================================
-hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("pkill waybar && hyprctl dispatch exec waybar"))
+hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("pkill waybar; waybar >/dev/null 2>&1 &"))
 hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("pgrep -x waybar >/dev/null && killall waybar || waybar &"))
 
 -- ========================================
